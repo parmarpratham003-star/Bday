@@ -1,0 +1,159 @@
+@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-script: "Great Vibes", "Brush Script MT", cursive;
+  --font-display: "Playfair Display", Georgia, serif;
+
+  --color-wine-900: #6e2a40;
+  --color-wine-700: #9b3a55;
+  --color-wine-500: #c25a76;
+
+  --animate-gift-float: gift-float 3.2s ease-in-out infinite;
+  --animate-btn-glow: btn-glow 2s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.8s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-light-burst: light-burst 1s ease-out forwards;
+  --animate-message-pulse: message-pulse 1s ease-in-out infinite alternate;
+  --animate-reveal-appear: reveal-appear 0.8s ease-out both;
+  --animate-bloom: bloom-expand 2.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-ring: ring-expand 2s ease-out forwards;
+  --animate-particle: particle-burst 2.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-message-reveal: message-reveal 3.4s ease both;
+  --animate-white-flash: final-white-flash 0.9s ease-in 4.6s forwards;
+  --animate-bokeh: bokeh-pulse 2.8s ease-in-out infinite alternate;
+  --animate-twinkle: twinkle 1.6s ease-in-out infinite;
+  --animate-petal-fall: petal-fall 4s linear both;
+  --animate-drift: drift 6s ease-in-out infinite;
+
+  @keyframes gift-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes btn-glow {
+    0%, 100% {
+      box-shadow: 0 10px 24px rgba(143, 47, 72, 0.35),
+        inset 0 2px 6px rgba(255, 255, 255, 0.35), 0 0 0 0 rgba(194, 90, 118, 0.4);
+    }
+    50% {
+      box-shadow: 0 10px 24px rgba(143, 47, 72, 0.35),
+        inset 0 2px 6px rgba(255, 255, 255, 0.35), 0 0 0 12px rgba(194, 90, 118, 0);
+    }
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(-130%) skewX(-20deg); }
+    60%, 100% { transform: translateX(330%) skewX(-20deg); }
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(28px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes light-burst {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1.5); opacity: 1; }
+  }
+
+  @keyframes message-pulse {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+  }
+
+  @keyframes reveal-appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes bloom-expand {
+    0% { transform: translate(-50%, -50%) scale(0.1); opacity: 0.3; }
+    35% { opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(7); opacity: 0; }
+  }
+
+  @keyframes ring-expand {
+    to { width: 120vmax; height: 120vmax; opacity: 0; border-width: 0; }
+  }
+
+  @keyframes particle-burst {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+    15% { opacity: 1; }
+    100% {
+      transform: translate(var(--x), var(--y)) scale(0.2) rotate(180deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes message-reveal {
+    0% { opacity: 0; transform: translate(-50%, -35%) scale(0.85); }
+    25%, 65% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -60%) scale(1.08); }
+  }
+
+  @keyframes final-white-flash {
+    to { opacity: 1; }
+  }
+
+  @keyframes bokeh-pulse {
+    from { opacity: 0.25; transform: scale(0.85); }
+    to { opacity: 0.9; transform: scale(1.15); }
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1) rotate(45deg); }
+  }
+
+  @keyframes drift {
+    0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.35; }
+    50% { transform: translateY(-16px) rotate(12deg); opacity: 0.9; }
+  }
+
+  @keyframes petal-fall {
+    0% {
+      transform: translate3d(0, -15vh, 0) rotate(var(--r0)) rotateX(0deg);
+      opacity: 0;
+    }
+    8% { opacity: 1; }
+    25% {
+      transform: translate3d(calc(var(--sway) * 0.8), 25vh, 0)
+        rotate(calc(var(--r0) + 90deg)) rotateX(120deg);
+    }
+    50% {
+      transform: translate3d(calc(var(--sway) * -0.6), 55vh, 0)
+        rotate(calc(var(--r0) + 200deg)) rotateX(260deg);
+    }
+    75% {
+      transform: translate3d(calc(var(--sway) * 0.7), 85vh, 0)
+        rotate(calc(var(--r0) + 290deg)) rotateX(340deg);
+    }
+    92% { opacity: 1; }
+    100% {
+      transform: translate3d(calc(var(--sway) * -0.4), 115vh, 0)
+        rotate(calc(var(--r0) + 360deg)) rotateX(420deg);
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
